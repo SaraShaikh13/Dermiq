@@ -1,0 +1,11 @@
+const express = require('express');
+const { getCoupons, createCoupon, validateCoupon, useCoupon, deleteCoupon, toggleCoupon } = require('../controllers/couponController');
+const { protect, admin } = require('../middleware/authMiddleware');
+const router = express.Router();
+router.get('/', protect, admin, getCoupons);
+router.post('/', protect, admin, createCoupon);
+router.post('/validate', protect, validateCoupon);
+router.post('/use', protect, useCoupon);
+router.delete('/:id', protect, admin, deleteCoupon);
+router.patch('/:id/toggle', protect, admin, toggleCoupon);
+module.exports = router;
