@@ -31,5 +31,4 @@ npm install
 npm start
 
 ## Admin Access
-Email: admin@dermiq.com
-Password: admin123456
+Email & Password
